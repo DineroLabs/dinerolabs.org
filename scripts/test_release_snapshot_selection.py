@@ -37,13 +37,15 @@ class ReleaseSnapshotSelectionTest(unittest.TestCase):
             "dinero-assumeutxo-153578-v6-full.dat",
             "dinero-assumeutxo-155650-v6-full.dat",
             "dinero-assumeutxo-163965-v6-full.dat",
+            "dinero-assumeutxo-167856-v6-full.dat",
+            "dinero-assumeutxo-169068-v6-full.dat",
         })
         html = (ROOT / "index.html").read_text()
         self.assertIn(
-            f"/releases/download/v8.2.5/{snapshot}?download=1", html
+            f"/releases/download/v8.2.7/{snapshot}?download=1", html
         )
         self.assertIn(
-            f"/releases/download/v8.2.5/SHA256SUMS-assumeutxo-163965?download=1",
+            f"/releases/download/v8.2.7/SHA256SUMS-assumeutxo-169068?download=1",
             html,
         )
 
