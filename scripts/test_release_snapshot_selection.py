@@ -42,10 +42,10 @@ class ReleaseSnapshotSelectionTest(unittest.TestCase):
         })
         html = (ROOT / "index.html").read_text()
         self.assertIn(
-            f"/releases/download/v8.2.7/{snapshot}?download=1", html
+            f"/releases/download/v8.2.8/{snapshot}?download=1", html
         )
         self.assertIn(
-            f"/releases/download/v8.2.7/SHA256SUMS-assumeutxo-169068?download=1",
+            f"/releases/download/v8.2.8/SHA256SUMS-assumeutxo-169068?download=1",
             html,
         )
 
