@@ -1,0 +1,14 @@
+{
+  "snapshot": {
+    "sha256": "079f8b967f6fbae7c10145ad0a71172bd054f82645fb27f7ef737085ab0dd9bb",
+    "height": 210111,
+    "block_hash": "0000001509aec43c7d13a2db60c9089fac31c2f3ce34c3e944083068b89691da",
+    "bytes": 182216116,
+    "snapshot_file": "snapshot.dat"
+  },
+  "network": "mainnet",
+  "generated_at": "20261224T082014Z",
+  "format_version": 6,
+  "snapshot_profile": "full",
+  "source": "dinero-snapshot-publish (automated, self-check gated)"
+}
