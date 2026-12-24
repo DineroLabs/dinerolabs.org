@@ -234,7 +234,8 @@ def main() -> None:
     assert 'INCLUDE_PRERELEASE="${INCLUDE_PRERELEASE:-0}"' in installer
     assert "https://seed3.dinerolabs.org/snapshot" in installer
     assert "openssl pkeyutl -verify" in installer
-    assert "MCowBQYDK2VwAyEAlFOdW71hOC7Q5Y0bYRLDvyFtv8ddU9Tf4a8dbr1Y4Yw=" in installer
+    assert "MCowBQYDK2VwAyEA0ZRmmAt3QfvwlH2GKrLnpV3T37SPI21NXPskxX/R9qI=" in installer
+    assert "$mirror/manifest.release.sig" in installer
     assert 'snapshot_release_pair_has_digests "$SNAP_DIGEST" "$SNAP_MANIFEST_DIGEST"; then' in installer, (
         "installer must require SHA-256 digests for both release snapshot assets"
     )

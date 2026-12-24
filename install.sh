@@ -252,7 +252,7 @@ fetch_live_snapshot() {
   mkdir -p "$work"
   cat >"$work/pub.pem" <<'PUBKEY'
 -----BEGIN PUBLIC KEY-----
-MCowBQYDK2VwAyEAlFOdW71hOC7Q5Y0bYRLDvyFtv8ddU9Tf4a8dbr1Y4Yw=
+MCowBQYDK2VwAyEA0ZRmmAt3QfvwlH2GKrLnpV3T37SPI21NXPskxX/R9qI=
 -----END PUBLIC KEY-----
 PUBKEY
 
@@ -262,7 +262,7 @@ PUBKEY
     if ! curl -fsSL --retry 2 --connect-timeout 15 --max-time 30 \
         -o "$work/manifest.json" "$mirror/manifest.json" ||
        ! curl -fsSL --retry 2 --connect-timeout 15 --max-time 30 \
-        -o "$work/manifest.sig" "$mirror/manifest.sig"; then
+        -o "$work/manifest.sig" "$mirror/manifest.release.sig"; then
       warn "Daily snapshot manifest unavailable from $mirror"
       continue
     fi

@@ -261,12 +261,12 @@ class InstallerSnapshotTest(unittest.TestCase):
     def test_real_signed_full_v6_manifest_fixture(self) -> None:
         """The public full-v6 mirror's Ed25519 trio uses the installer's key."""
         fixture = Path(__file__).resolve().parent / "fixtures"
-        manifest = fixture / "full-v6-h150521-manifest.json"
-        signature = fixture / "full-v6-h150521-manifest.sig"
+        manifest = fixture / "full-v6-h210111-manifest.json"
+        signature = fixture / "full-v6-h210111-manifest.release.sig"
         body = json.loads(manifest.read_text())
         self.assertEqual(body["format_version"], 6)
         self.assertEqual(body["snapshot_profile"], "full")
-        self.assertEqual(body["snapshot"]["height"], 150521)
+        self.assertEqual(body["snapshot"]["height"], 210111)
         start = INSTALLER.index("-----BEGIN PUBLIC KEY-----")
         end = INSTALLER.index("-----END PUBLIC KEY-----", start)
         pem = self.root / "publisher.pem"
@@ -282,6 +282,13 @@ class InstallerSnapshotTest(unittest.TestCase):
         command[-1] = str(wrong)
         invalid = subprocess.run(command, capture_output=True, text=True, check=False)
         self.assertNotEqual(invalid.returncode, 0)
+        previous = subprocess.run(
+            command[:-3] + [str(fixture / "full-v6-h150521-manifest.json"),
+                            "-sigfile", str(fixture / "full-v6-h150521-manifest.sig")],
+            capture_output=True, text=True, check=False,
+        )
+        self.assertNotEqual(previous.returncode, 0, "the previous key must not be accepted")
+        self.assertIn('"$mirror/manifest.release.sig"', INSTALLER)
 
 
 if __name__ == "__main__":
