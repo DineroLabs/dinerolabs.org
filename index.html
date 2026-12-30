@@ -644,7 +644,7 @@
         <div class="quick" aria-label="Current recommendations">
           <div class="quick-card">
             <strong>Desktop users</strong>
-            <span>Use dinero-qt v8.3.0 for Windows, macOS, or Linux. Fresh desktop nodes can fast-sync from the full-v6 snapshot at height 216,548 and validate earlier history in the background. DineroDPI Native 1.3.5 remains a separate download.</span>
+            <span>Use dinero-qt v8.3.0 for Windows, macOS, or Linux. Fresh desktop nodes can fast-sync from the full-v6 snapshot at height 216,548 and validate earlier history in the background. DineroDPI Native 1.4.0 remains a separate download.</span>
           </div>
           <div class="quick-card">
             <strong>Node operators</strong>
@@ -828,12 +828,12 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="downloads-title">Current downloads</h2>
-          <p>These are the verified Dinero v8.3.0 artifacts plus the separately published DineroDPI macOS Native 1.3.5. Older releases remain available in their respective archives for provenance.</p>
+          <p>These are the verified Dinero v8.3.0 artifacts plus the separately published DineroDPI macOS Native 1.4.0. Older releases remain available in their respective archives for provenance.</p>
         </div>
 
         <div class="section-head" style="margin-top: 26px;">
           <h3 style="font-size: 1.15rem; margin: 0 0 4px;">🍎 macOS</h3>
-          <p style="margin: 0;">Signed, Apple-notarized builds for Apple Silicon and Intel, including the native DineroDPI app, which also covers Intel Macs on macOS 13.</p>
+          <p style="margin: 0;">Signed, Apple-notarized builds for Apple Silicon and Intel, including the native DineroDPI app for Apple Silicon.</p>
         </div>
         <div class="download-grid">
           <article class="card download-card">
@@ -856,15 +856,15 @@
           <article class="card download-card">
             <div class="tag-row">
               <div class="platform">DineroDPI macOS Native</div>
-              <span class="pill native">1.3.5 · Native</span>
+              <span class="pill native">1.4.0 · Native</span>
             </div>
-            <p class="meta">The SwiftUI/AppKit Dinero wallet, full Utreexo node, and miner — a separate native app, not dinero-qt. Now also available as a separate Intel build for macOS 13 (Ventura) and newer — older Intel Macs that cannot run Sonoma get the full native wallet, node, and miner. Version 1.3.5, Developer ID signed by DineroLabs LLC, Apple-notarized, and stapled. Apple Silicon on macOS 14+; a separate Intel build covers macOS 13+.</p>
-            <div class="filename">DineroDPI-1.3.5.dmg</div>
+            <p class="meta">The SwiftUI/AppKit Dinero wallet, full Utreexo node, and miner — a separate native app, not dinero-qt. Version 1.4.0 runs Dinero Core v8.3.0 and needs an Apple Silicon Mac with macOS 14 or newer. Developer ID signed by DineroLabs LLC, Apple-notarized, and stapled. The Intel build stays at version 1.3.5, and the node inside it can't follow the chain past block 150,000. On an Intel Mac, use dinero-qt instead.</p>
+            <div class="filename">DineroDPI-1.4.0.dmg</div>
             <div class="actions">
-              <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/dinerodpi-v1.3.5/DineroDPI-1.3.5.dmg">Download macOS Native 1.3.5</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/dinerodpi-v1.3.5/DineroDPI-1.3.5-macOS.zip">.app zip</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/dinerodpi-v1.3.5-intel/DineroDPI-1.3.5-Intel.dmg">Intel Mac · macOS 13+</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/tag/dinerodpi-v1.3.5">Read v1.3.5 notes</a>
+              <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/dinerodpi-v1.4.0/DineroDPI-1.4.0.dmg">Download macOS Native 1.4.0</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/dinerodpi-v1.4.0/DineroDPI-1.4.0-macOS.zip">.app zip</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/dinerodpi-v1.3.5-intel/DineroDPI-1.3.5-Intel.dmg">Intel Mac · 1.3.5</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/tag/dinerodpi-v1.4.0">Read v1.4.0 notes</a>
             </div>
           </article>
         </div>
@@ -1166,7 +1166,7 @@
     <section class="status-band" aria-label="Release status">
       <div class="wrap status-grid">
         <div><strong>Windows</strong><span>v8.3.0 Server installer</span></div>
-        <div><strong>macOS</strong><span>DineroDPI Native 1.3.5 + dinero-qt v8.3.0</span></div>
+        <div><strong>macOS</strong><span>DineroDPI Native 1.4.0 + dinero-qt v8.3.0</span></div>
         <div><strong>Linux</strong><span>v8.3.0 desktop AppImage / .deb / Qt archive + operator bundle</span></div>
         <div><strong>Network</strong><span>Dynamic P2P active, relay bootstrap live</span></div>
       </div>
@@ -1309,12 +1309,12 @@ f48031d4e386e6198e46a98f5ddb54d343c8aa087774243cc8862d6573c03d29</code></pre>
           </div>
 
           <div class="card">
-            <h3>DineroDPI macOS Native 1.3.5</h3>
-            <pre><code>shasum -a 256 DineroDPI-1.3.5.dmg
+            <h3>DineroDPI macOS Native 1.4.0</h3>
+            <pre><code>shasum -a 256 DineroDPI-1.4.0.dmg
 # Expected:
-bd122c9c7205c52bdba6baf236bceaa8f1e73b49381febbef6d5f53cf2baa598
+53fd5c25960562f4d480e7a62184cc458c5673755dd01b55adf9d78c1edb748a
 
-spctl -a -vvv -t install DineroDPI-1.3.5.dmg
+spctl -a -vvv -t install DineroDPI-1.4.0.dmg
 # Expected:
 accepted
 source=Notarized Developer ID</code></pre>
