@@ -637,7 +637,7 @@
             <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/Dinero-v8.3.0-macOS-arm64.dmg?download=1">macOS · Apple Silicon</a>
             <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/Dinero-v8.3.0-macOS-x86_64.dmg?download=1">macOS · Intel</a>
             <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/Dinero-8.3.0-windows-x86_64-Setup.exe?download=1">Download Windows wallet</a>
-            <a class="button secondary" href="#miner">Start mining in one minute</a>
+            <a class="button secondary" href="#miner">How to mine</a>
             <a class="button secondary" href="#downloads">View all downloads</a>
           </div>
         </div>
@@ -661,8 +661,31 @@
     <section id="miner" aria-labelledby="miner-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="miner-title">Mine Dinero in one minute</h2>
-          <p>Dinero SV2 Miner v0.2.8 is a standalone CPU and GPU miner with an immersive live terminal dashboard. This release ships both variants — the GPU binaries use Metal on macOS and OpenCL on Linux and Windows — and an unspecified <code>--reward-mode</code> now resolves to <code>shared</code>, so pass <code>--reward-mode solo</code> if you want miner-owned all-or-nothing coinbases. CPU and GPU install with separate commands below, so you always know which miner you are running; one more command starts shared mining to your own <code>din1p…</code> reward address. No node, configuration file, or chain sync required.</p>
+          <h2 id="miner-title">Mine with your own node</h2>
+          <p>The Dinero pool is switched off for now. You can mine without it: the desktop wallet and the Mac app have a miner inside and use your own node. When you find a block, the whole reward is yours. Between blocks you earn nothing, and with a small miner that can take a long time.</p>
+        </div>
+
+        <div class="two-col" style="margin-top: 14px;">
+          <article class="card">
+            <h3>dinero-qt · Windows, macOS, Linux</h3>
+            <p class="meta">Install the desktop wallet and let its node catch up. Open <strong>Mining</strong>, stay on <strong>Solo</strong>, enter your <code>din1p…</code> address or press <strong>Use Wallet</strong>, and press <strong>Start Mining</strong>. It mines with the processor. On a Mac it can also use the graphics chip, and on Windows an NVIDIA card.</p>
+            <div class="actions">
+              <a class="button" href="#downloads">Download dinero-qt</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>DineroDPI · Macs with Apple Silicon</h3>
+            <p class="meta">Open <strong>Mining</strong>, choose the processor or the graphics chip, and press <strong>Start mining</strong>. It begins by itself once your node has caught up.</p>
+            <div class="actions">
+              <a class="button" href="#downloads">Download DineroDPI</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-head" style="margin-top: 34px;">
+          <h3 style="font-size: 1.15rem; margin: 0 0 4px;">Standalone miner</h3>
+          <p style="margin: 0;"><code>dinero-miner</code> and <code>dinero-gpu-miner</code> always work through a pool, also with <code>--reward-mode solo</code>. While the Dinero pool is off, install them only if you <a href="#pool">run a pool</a> or know one to connect to.</p>
         </div>
 
         <div class="two-col" style="margin-top: 14px;">
@@ -687,12 +710,6 @@
           </article>
         </div>
 
-        <article class="card" style="margin-top: 14px;">
-          <h3>Start shared CPU mining</h3>
-          <p class="meta">Replace <code>YOUR_DIN1_ADDRESS</code> with your complete Dinero reward address. This example uses two CPU threads, connects securely to <code>pool.dinerolabs.org:4444</code>, and opens the new full-screen SV2 dashboard with 31 live hashing rows, full candidate hashes, accepted/rejected shares, connection health, session work, and network events. <code>Ctrl-C</code> stops cleanly and restores your terminal.</p>
-          <div class="filename">cd "$HOME/.local/bin" &amp;&amp; ./dinero-miner --address "YOUR_DIN1_ADDRESS" --reward-mode shared --threads 2</div>
-        </article>
-
         <div class="two-col" style="margin-top: 14px;">
           <article class="card">
             <h3>GPU miner · macOS · Linux</h3>
@@ -716,16 +733,10 @@
         </div>
 
         <article class="card" style="margin-top: 14px;">
-          <h3>Start shared GPU mining</h3>
-          <p class="meta">Note the command is <strong>not</strong> the same as the CPU one: the GPU miner has no <code>--threads</code>. It picks its backend automatically (<code>--backend auto</code>), so Metal on macOS, otherwise CUDA when available and OpenCL when not. Same reward address, same shared mode, same dashboard.</p>
-          <div class="filename">cd "$HOME/.local/bin" &amp;&amp; ./dinero-gpu-miner --address "YOUR_DIN1_ADDRESS" --reward-mode shared</div>
-          <div class="filename" style="margin-top: 8px;">cd "$env:LOCALAPPDATA\DineroMiner\bin"; .\dinero-gpu-miner.exe --address "YOUR_DIN1_ADDRESS" --reward-mode shared</div>
-        </article>
-
-        <article class="card" style="margin-top: 14px;">
-          <h3>Windows start command</h3>
-          <p class="meta">After installing in PowerShell, open a new PowerShell window, replace the reward-address placeholder, and run:</p>
-          <div class="filename">cd "$env:LOCALAPPDATA\DineroMiner\bin"; .\dinero-miner.exe --address "YOUR_DIN1_ADDRESS" --reward-mode shared --threads 2</div>
+          <h3>Connect to your pool</h3>
+          <p class="meta">Replace the reward address, the pool&rsquo;s address, and its public key with your own. Without <code>--pool</code> the miner tries the Dinero pool, which is off. The GPU miner takes the same options.</p>
+          <div class="filename">cd "$HOME/.local/bin" &amp;&amp; ./dinero-miner --address "YOUR_DIN1_ADDRESS" --reward-mode shared --pool your.host:4444 --server-pubkey YOUR_POOL_PUBKEY</div>
+          <div class="filename" style="margin-top: 8px;">cd "$env:LOCALAPPDATA\DineroMiner\bin"; .\dinero-miner.exe --address "YOUR_DIN1_ADDRESS" --reward-mode shared --pool your.host:4444 --server-pubkey YOUR_POOL_PUBKEY</div>
         </article>
       </div>
     </section>
