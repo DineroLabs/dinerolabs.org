@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dinero Labs · Dinero (DIN)</title>
-  <meta name="description" content="Dinero Labs ships Dinero (DIN). Download the current v8.3.0 wallet and node software for macOS, Windows, and Linux, verify official releases, and help grow the peer-to-peer network.">
+  <meta name="description" content="Dinero Labs ships Dinero (DIN). Download the current v8.3.1 wallet and node software for macOS, Windows, and Linux, verify official releases, and help grow the peer-to-peer network.">
   <meta property="og:title" content="Dinero Labs · Dinero (DIN)">
-  <meta property="og:description" content="Dinero Labs — building Dinero (DIN). v8.3.0 wallet and node software for Windows, macOS and Linux, including Intel Ventura builds and the height-216,548 full-v6 fast-sync snapshot. Update before block 250,000.">
+  <meta property="og:description" content="Dinero Labs — building Dinero (DIN). v8.3.1 wallet and node software for Windows, macOS and Linux, including Intel Ventura builds and the full-v6 snapshot at block 222,237. Versions older than v8.3.0 must update before block 250,000.">
   <meta property="og:url" content="https://dinerolabs.org/">
   <meta property="og:image" content="https://github.com/DineroLabs.png?size=320">
   <meta property="og:type" content="website">
@@ -252,9 +252,11 @@
       font-size: 16px;
     }
 
+    #downloads, #verify { scroll-margin-top: 20px; }
+
     .download-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
       gap: 16px;
     }
 
@@ -642,13 +644,13 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div>
-          <div class="eyebrow">Dinero v8.3.0 — current release</div>
+          <div class="eyebrow">Dinero v8.3.1 — current release</div>
           <h1 id="hero-title">Run Dinero. Own your money. Mine DIN.</h1>
-          <p class="lead">Dinero v8.3.0 is the current desktop and node release for Windows, macOS, and Linux. <strong>Update before block 250,000</strong>, expected between January 16 and 20, 2027: from that block on, private coins use new rules, and older versions cannot follow the chain past it. This applies to every node, miner, pool, exchange and wallet; phone apps need their own update. Fresh desktop installs start from the verified height-216,548 full-v6 snapshot. Choose the full dinero-qt wallet with its embedded daemon and mining tools, or a headless operator package. Separate Intel builds preserve macOS Ventura support.</p>
+          <p class="lead">Dinero v8.3.1 improves wallet recovery and peer connections on Windows, macOS and Linux. <strong>If you run a version older than v8.3.0, update before block 250,000.</strong> Both v8.3.0 and v8.3.1 support the scheduled change to private payments. Choose the desktop wallet to send, receive and mine DIN, or the server package to run a node without a graphical interface.</p>
           <div class="hero-actions">
-            <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/Dinero-v8.3.0-macOS-arm64.dmg?download=1">macOS · Apple Silicon</a>
-            <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/Dinero-v8.3.0-macOS-x86_64.dmg?download=1">macOS · Intel</a>
-            <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/Dinero-8.3.0-windows-x86_64-Setup.exe?download=1">Download Windows wallet</a>
+            <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/Dinero-v8.3.1-macOS-arm64.dmg?download=1">macOS · Apple Silicon</a>
+            <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/Dinero-v8.3.1-macOS-x86_64.dmg?download=1">macOS · Intel</a>
+            <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/Dinero-8.3.1-windows-x86_64-Setup.exe?download=1">Download Windows wallet</a>
             <a class="button secondary" href="#miner">How to mine</a>
             <a class="button secondary" href="#downloads">View all downloads</a>
           </div>
@@ -656,7 +658,7 @@
         <div class="quick" aria-label="Current recommendations">
           <div class="quick-card">
             <strong>Desktop users</strong>
-            <span>Use dinero-qt v8.3.0 for Windows, macOS, or Linux. Fresh desktop nodes can fast-sync from the full-v6 snapshot at height 216,548 and validate earlier history in the background. DineroDPI Native 1.4.0 remains a separate download.</span>
+            <span>Use dinero-qt v8.3.1 for Windows, macOS, or Linux. Fresh desktop nodes can fast-sync from the full-v6 snapshot at height 222,237 and validate earlier history in the background. DineroDPI Native 1.4.0 remains a separate download.</span>
           </div>
           <div class="quick-card">
             <strong>Node operators</strong>
@@ -664,7 +666,7 @@
           </div>
           <div class="quick-card">
             <strong>Network status</strong>
-            <span>From block 250,000, expected between January 16 and 20, 2027, private coins use Dinero's own shielded pool, and only v8.3.0 or newer can follow the chain. Your node verifies headers from genesis, validates new blocks locally, and checks earlier block history in the background after fast-sync.</span>
+            <span>From block 250,000, private coins use Dinero's own shielded pool. Your node needs v8.3.0 or newer to follow the chain. After fast sync, it continues checking earlier blocks in the background.</span>
           </div>
         </div>
       </div>
@@ -830,7 +832,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="whitepapers-title">Whitepapers</h2>
-          <p>Protocol and engineering papers describing what Dinero actually deploys — the Utreexo-in-header consensus, ML-DSA-65 post-quantum signatures, the Zcash Orchard shielded pool active since block 150,000, and the monetary policy. Revision 1.0, November 2026; the papers predate v8.3.0, which moves private payments to Dinero's own shielded pool at block 250,000. Source lives in the <code>dinero-v8</code> repository; the download links below point at the copies in the v8.3.0 tag.</p>
+          <p>Protocol and engineering papers describing what Dinero actually deploys — the Utreexo-in-header consensus, ML-DSA-65 post-quantum signatures, the Zcash Orchard shielded pool active since block 150,000, and the monetary policy. Revision 1.0, November 2026; the papers predate v8.3.0, which moves private payments to Dinero's own shielded pool at block 250,000. Source lives in the <code>dinero-v8</code> repository; the download links below point at the copies in the v8.3.1 tag.</p>
         </div>
 
         <div class="two-col" style="margin-top: 22px;">
@@ -844,7 +846,7 @@
             <p class="meta" style="margin-top: 8px;"><em>Author: Team Dinero.</em></p>
             <div class="button-row" style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;">
               <a class="button" href="https://github.com/DineroLabs/dinero-v8/blob/dinero-main/docs/whitepapers/dinero-whitepaper.md">Read on GitHub</a>
-              <a class="button secondary" href="https://raw.githubusercontent.com/DineroLabs/dinero-v8/v8.3.0/docs/whitepapers/dinero-whitepaper.md">Download .md</a>
+              <a class="button secondary" href="https://raw.githubusercontent.com/DineroLabs/dinero-v8/v8.3.1/docs/whitepapers/dinero-whitepaper.md">Download .md</a>
             </div>
           </article>
 
@@ -858,7 +860,7 @@
             <p class="meta" style="margin-top: 8px;"><em>Author: Team Dinero.</em></p>
             <div class="button-row" style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;">
               <a class="button" href="https://github.com/DineroLabs/dinero-v8/blob/dinero-main/docs/whitepapers/utreexo-whitepaper.md">Read on GitHub</a>
-              <a class="button secondary" href="https://raw.githubusercontent.com/DineroLabs/dinero-v8/v8.3.0/docs/whitepapers/utreexo-whitepaper.md">Download .md</a>
+              <a class="button secondary" href="https://raw.githubusercontent.com/DineroLabs/dinero-v8/v8.3.1/docs/whitepapers/utreexo-whitepaper.md">Download .md</a>
             </div>
           </article>
         </div>
@@ -869,7 +871,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="downloads-title">Current downloads</h2>
-          <p>These are the verified Dinero v8.3.0 artifacts plus the separately published DineroDPI macOS Native 1.4.0. Older releases remain available in their respective archives for provenance.</p>
+          <p>Download the Dinero v8.3.1 wallet or server for your system. DineroDPI macOS Native 1.4.0 is available separately. You can <a href="#verify">verify each download</a> before installing.</p>
         </div>
 
         <div class="section-head" style="margin-top: 26px;">
@@ -883,14 +885,14 @@
               <span class="pill">Stable</span>
             </div>
             <p class="meta">Signed, Apple-notarized, and stapled builds for Apple Silicon and Intel Macs. Standard builds use Qt 6.9.1; the dedicated <strong>Intel macOS 13 Ventura builds use Qt 6.5.3</strong>. Choose the build for your Mac, drag <code>dinero-qt.app</code> to Applications, and launch. Each bundle includes the wallet, embedded daemon, CLI tools, seeder, and miner helpers. DineroDPI Native is a separate app below.</p>
-            <div class="filename">Dinero-v8.3.0-macOS-arm64.dmg / macOS-x86_64.dmg</div>
+            <div class="filename">Dinero-v8.3.1-macOS-arm64.dmg / macOS-x86_64.dmg</div>
             <div class="actions">
-              <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/Dinero-v8.3.0-macOS-arm64.dmg?download=1">Apple Silicon .dmg</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/Dinero-v8.3.0-macOS-x86_64.dmg?download=1">Intel .dmg</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/Dinero-v8.3.0-macOS-arm64-qt.zip?download=1">Apple Silicon .zip</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/Dinero-v8.3.0-macOS-x86_64-qt.zip?download=1">Intel .zip</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/Dinero-v8.3.0-ventura-qt6.5-macOS-x86_64.dmg?download=1">Intel · Ventura .dmg</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/Dinero-v8.3.0-ventura-qt6.5-macOS-x86_64-qt.zip?download=1">Intel · Ventura .zip</a>
+              <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/Dinero-v8.3.1-macOS-arm64.dmg?download=1">Apple Silicon .dmg</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/Dinero-v8.3.1-macOS-x86_64.dmg?download=1">Intel .dmg</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/Dinero-v8.3.1-macOS-arm64-qt.zip?download=1">Apple Silicon .zip</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/Dinero-v8.3.1-macOS-x86_64-qt.zip?download=1">Intel .zip</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/Dinero-v8.3.1-ventura-qt6.5-macOS-x86_64.dmg?download=1">Intel · Ventura .dmg</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/Dinero-v8.3.1-ventura-qt6.5-macOS-x86_64-qt.zip?download=1">Intel · Ventura .zip</a>
             </div>
           </article>
 
@@ -920,11 +922,11 @@
               <div class="platform">Windows Desktop</div>
               <span class="pill">Stable</span>
             </div>
-            <p class="meta">The v8.3.0 dinero-qt graphical wallet and full node for Windows x64, digitally signed (Authenticode, Microsoft-verified publisher). Installs the wallet, embedded daemon, CLI tools, and miners. A portable operator zip (binaries, no installer) is also available on the release page.</p>
-            <div class="filename">Dinero-8.3.0-windows-x86_64-Setup.exe</div>
+            <p class="meta">The v8.3.1 dinero-qt graphical wallet and full node for Windows x64, digitally signed (Authenticode, Microsoft-verified publisher). Installs the wallet, embedded daemon, CLI tools, and miners. A portable operator zip (binaries, no installer) is also available on the release page.</p>
+            <div class="filename">Dinero-8.3.1-windows-x86_64-Setup.exe</div>
             <div class="actions">
-              <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/Dinero-8.3.0-windows-x86_64-Setup.exe?download=1">Download wallet installer</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/dinero-v8.3.0-windows-x86_64-msvc.zip?download=1">Portable .zip</a>
+              <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/Dinero-8.3.1-windows-x86_64-Setup.exe?download=1">Download wallet installer</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/dinero-v8.3.1-windows-x86_64-msvc.zip?download=1">Portable .zip</a>
             </div>
           </article>
 
@@ -933,11 +935,11 @@
               <div class="platform">Windows Node</div>
               <span class="pill">Stable</span>
             </div>
-            <p class="meta">The v8.3.0 headless Windows node installer, digitally signed (Authenticode, Microsoft-verified publisher). It registers <code>dinerod</code> as a restartable Windows Service, includes the height-216,548 full-v6 snapshot, and preserves chain and wallet data across upgrades and uninstall.</p>
-            <div class="filename">Dinero-Server-8.3.0-windows-x86_64-Setup.exe</div>
+            <p class="meta">The v8.3.1 headless Windows node installer, digitally signed (Authenticode, Microsoft-verified publisher). It registers <code>dinerod</code> as a restartable Windows Service, includes the height-222,237 full-v6 snapshot, and preserves chain and wallet data across upgrades and uninstall.</p>
+            <div class="filename">Dinero-Server-8.3.1-windows-x86_64-Setup.exe</div>
             <div class="actions">
-              <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/Dinero-Server-8.3.0-windows-x86_64-Setup.exe?download=1">Download installer</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/tag/v8.3.0">Read v8.3.0 notes</a>
+              <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/Dinero-Server-8.3.1-windows-x86_64-Setup.exe?download=1">Download installer</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/tag/v8.3.1">Read v8.3.1 notes</a>
             </div>
           </article>
         </div>
@@ -956,7 +958,7 @@
             <div class="filename">curl -fsSL https://dinerolabs.org/install.sh | sudo bash</div>
             <div class="actions">
               <a class="button" href="install.sh">View install script</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/dinero-linux-x86_64-8.3.0.tar.gz?download=1">Manual archive</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/dinero-linux-x86_64-8.3.1.tar.gz?download=1">Manual archive</a>
             </div>
           </article>
 
@@ -965,11 +967,11 @@
               <div class="platform">Linux x86_64 Bundle</div>
               <span class="pill">Stable</span>
             </div>
-            <p class="meta">Verified v8.3.0 Linux archive for x86_64 systems, carrying the release binaries in one bundle. Node operators can also use the one-command installer below.</p>
-            <div class="filename">dinero-linux-x86_64-8.3.0.tar.gz</div>
+            <p class="meta">Verified v8.3.1 Linux archive for x86_64 systems, carrying the release binaries in one bundle. Node operators can also use the one-command installer below.</p>
+            <div class="filename">dinero-linux-x86_64-8.3.1.tar.gz</div>
             <div class="actions">
-              <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/dinero-linux-x86_64-8.3.0.tar.gz?download=1">Download bundle</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/SHA256SUMS-linux-x86_64-8.3.0?download=1">SHA256</a>
+              <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/dinero-linux-x86_64-8.3.1.tar.gz?download=1">Download bundle</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/SHA256SUMS-linux-x86_64-8.3.1?download=1">SHA256</a>
             </div>
           </article>
 
@@ -979,10 +981,10 @@
               <span class="pill">Debian package</span>
             </div>
             <p class="meta">The headless node as a native Debian/Ubuntu package: <code>dinerod</code>, <code>dinero-cli</code>, tools, and a systemd unit, installed and upgraded through <code>dpkg</code>/<code>apt</code>. The service is not auto-started — the operator stays in control.</p>
-            <div class="filename">dinero-core_8.3.0-1_amd64.deb</div>
+            <div class="filename">dinero-core_8.3.1-1_amd64.deb</div>
             <div class="actions">
-              <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/dinero-core_8.3.0-1_amd64.deb?download=1">Download .deb</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/SHA256SUMS-dinero-core-8.3.0?download=1">SHA256</a>
+              <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/dinero-core_8.3.1-1_amd64.deb?download=1">Download .deb</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/SHA256SUMS-dinero-core-8.3.1?download=1">SHA256</a>
             </div>
           </article>
 
@@ -991,13 +993,13 @@
               <div class="platform">Linux Desktop · dinero-qt</div>
               <span class="pill">Stable</span>
             </div>
-            <p class="meta">The complete graphical wallet and full-node desktop stack for x86_64 Linux. Choose the portable AppImage, Debian/Ubuntu package, or portable Qt archive; all three include the embedded daemon, CLI tools, seeder, miner helpers, and the height-216,548 full-v6 snapshot.</p>
-            <div class="filename">dinero-v8.3.0-linux-x86_64.AppImage</div>
+            <p class="meta">The complete graphical wallet and full-node desktop stack for x86_64 Linux. Choose the portable AppImage, Debian/Ubuntu package, or portable Qt archive; all three include the embedded daemon, CLI tools, seeder, miner helpers, and the height-222,237 full-v6 snapshot.</p>
+            <div class="filename">dinero-v8.3.1-linux-x86_64.AppImage</div>
             <div class="actions">
-              <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/dinero-v8.3.0-linux-x86_64.AppImage?download=1">AppImage</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/dinero-qt-desktop_8.3.0-1_amd64.deb?download=1">Debian / Ubuntu .deb</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/dinero-v8.3.0-linux-x86_64-qt.tar.gz?download=1">Portable tar.gz</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/SHA256SUMS-linux-x86_64-desktop-8.3.0?download=1">SHA256</a>
+              <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/dinero-v8.3.1-linux-x86_64.AppImage?download=1">AppImage</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/dinero-qt-desktop_8.3.1-1_amd64.deb?download=1">Debian / Ubuntu .deb</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/dinero-v8.3.1-linux-x86_64-qt.tar.gz?download=1">Portable tar.gz</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/SHA256SUMS-linux-x86_64-desktop-8.3.1?download=1">SHA256</a>
             </div>
           </article>
         </div>
@@ -1012,11 +1014,11 @@
               <div class="platform">Docker</div>
               <span class="pill">Stable</span>
             </div>
-            <p class="meta">Official container image for x86_64 Linux hosts, published separately to GitHub Container Registry. <strong>The latest verified image is 8.3.0</strong>, published with the v8.3.0 release. Check the registry for available container tags before upgrading.</p>
-            <div class="filename">docker run -d --name dinero -v dinero-data:/data -p 20999:20999 ghcr.io/dinerolabs/dinero-v8:8.3.0</div>
+            <p class="meta">Official container image for x86_64 Linux hosts, published separately to GitHub Container Registry. <strong>The latest verified image is 8.3.1</strong>, published with the v8.3.1 release. Check the registry for available container tags before upgrading.</p>
+            <div class="filename">docker run -d --name dinero -v dinero-data:/data -p 20999:20999 ghcr.io/dinerolabs/dinero-v8:8.3.1</div>
             <div class="actions">
               <a class="button" href="https://github.com/DineroLabs/dinero-v8/pkgs/container/dinero-v8">ghcr.io image</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/tag/v8.3.0">Container release notes</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/tag/v8.3.1">Container release notes</a>
             </div>
           </article>
         </div>
@@ -1030,18 +1032,18 @@
           <article class="card">
             <h3>Windows Server installer</h3>
             <p class="meta">NSIS install to <code>C:\Program Files\Dinero-Server\</code>. Registers <code>dinerod</code> as a Windows Service (auto-start, datadir under <code>C:\ProgramData\Dinero</code>, failure-restart policy). No Start Menu shortcuts. Wallets + chain data survive uninstall.</p>
-            <div class="filename">Dinero-Server-8.3.0-windows-x86_64-Setup.exe</div>
-            <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/Dinero-Server-8.3.0-windows-x86_64-Setup.exe?download=1">Download server installer</a>
+            <div class="filename">Dinero-Server-8.3.1-windows-x86_64-Setup.exe</div>
+            <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/Dinero-Server-8.3.1-windows-x86_64-Setup.exe?download=1">Download server installer</a>
           </article>
 
           <article class="card">
             <h3>macOS headless daemon</h3>
             <p class="meta">Native operator archives with <code>dinerod</code> and <code>dinero-cli</code> for both Apple Silicon and Intel Macs. Use them for headless nodes or local testing without the Qt wallet bundle.</p>
-            <div class="filename">dinero-operator-v8.3.0-macOS-arm64.tar.gz / macOS-x86_64.tar.gz</div>
+            <div class="filename">dinero-operator-v8.3.1-macOS-arm64.tar.gz / macOS-x86_64.tar.gz</div>
             <div class="actions">
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/dinero-operator-v8.3.0-macOS-arm64.tar.gz?download=1">Apple Silicon</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/dinero-operator-v8.3.0-macOS-x86_64.tar.gz?download=1">Intel</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/dinero-operator-v8.3.0-ventura-macOS-x86_64.tar.gz?download=1">Intel · Ventura</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/dinero-operator-v8.3.1-macOS-arm64.tar.gz?download=1">Apple Silicon</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/dinero-operator-v8.3.1-macOS-x86_64.tar.gz?download=1">Intel</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/dinero-operator-v8.3.1-ventura-macOS-x86_64.tar.gz?download=1">Intel · Ventura</a>
             </div>
           </article>
 
@@ -1053,12 +1055,12 @@
           </article>
 
           <article class="card">
-            <h3>Linux server daemon (v8.3.0)</h3>
-            <p class="meta">Current <strong>v8.3.0</strong> daemon, CLI, and operator tools for Linux x86_64. This binary archive does not contain a snapshot payload: use the installer for automatic bootstrap, or download the snapshot separately. Extract, verify the digest, and run under systemd.</p>
-            <div class="filename">dinero-linux-x86_64-8.3.0.tar.gz</div>
+            <h3>Linux server daemon (v8.3.1)</h3>
+            <p class="meta">Current <strong>v8.3.1</strong> daemon, CLI, and operator tools for Linux x86_64. This binary archive does not contain a snapshot payload: use the installer for automatic bootstrap, or download the snapshot separately. Extract, verify the digest, and run under systemd.</p>
+            <div class="filename">dinero-linux-x86_64-8.3.1.tar.gz</div>
             <div class="actions">
-              <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/dinero-linux-x86_64-8.3.0.tar.gz?download=1">Download v8.3.0 bundle</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/SHA256SUMS-linux-x86_64-8.3.0?download=1">SHA256</a>
+              <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/dinero-linux-x86_64-8.3.1.tar.gz?download=1">Download v8.3.1 bundle</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/SHA256SUMS-linux-x86_64-8.3.1?download=1">SHA256</a>
             </div>
           </article>
         </div>
@@ -1068,43 +1070,43 @@
           <p class="meta">Raw archives and release metadata for manual installs, mirrors, and operators who do not want a platform installer.</p>
           <div class="filename">Linux bundle / macOS operator archives / snapshot and manifests</div>
           <div class="actions">
-            <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/dinero-linux-x86_64-8.3.0.tar.gz?download=1">Linux bundle</a>
-            <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/dinero-assumeutxo-216548-v6-full.dat.manifest.json?download=1">Snapshot manifest</a>
-            <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/tag/v8.3.0">All v8.3.0 assets</a>
+            <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/dinero-linux-x86_64-8.3.1.tar.gz?download=1">Linux bundle</a>
+            <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/dinero-assumeutxo-222237-v6-full.dat.manifest.json?download=1">Snapshot manifest</a>
+            <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/tag/v8.3.1">All v8.3.1 assets</a>
           </div>
         </article>
 
         <div class="two-col" style="margin-top: 14px;">
           <article class="card">
             <h3>Checksums</h3>
-            <p class="meta">The v8.3.0 release publishes checksum files for Windows, macOS, Linux, and the AssumeUTXO snapshot. GitHub also exposes a digest for every individual asset.</p>
-            <div class="filename">SHA256SUMS-macos-8.3.0 / SHA256SUMS-linux-x86_64-8.3.0</div>
+            <p class="meta">The v8.3.1 release publishes checksum files for Windows, macOS, Linux, and the AssumeUTXO snapshot. GitHub also exposes a digest for every individual asset.</p>
+            <div class="filename">SHA256SUMS-macos-8.3.1 / SHA256SUMS-linux-x86_64-8.3.1</div>
             <div class="actions">
-              <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/SHA256SUMS-macos-8.3.0?download=1">macOS checksums</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/SHA256SUMS-linux-x86_64-8.3.0?download=1">Linux checksums</a>
-              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/SHA256SUMS-windows-x86_64-8.3.0?download=1">Windows checksums</a>
+              <a class="button" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/SHA256SUMS-macos-8.3.1?download=1">macOS checksums</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/SHA256SUMS-linux-x86_64-8.3.1?download=1">Linux checksums</a>
+              <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/SHA256SUMS-windows-x86_64-8.3.1?download=1">Windows checksums</a>
             </div>
           </article>
 
           <article class="card">
             <h3>Release notes</h3>
-            <p class="meta">v8.3.0 moves private coins to Dinero's own shielded pool at block 250,000 and starts fresh installs from the height-216,548 snapshot. Every node, miner, pool, exchange and wallet must update before that block. What was tested, and its limits, is listed in the release notes.</p>
-            <div class="filename">Dinero v8.3.0</div>
-            <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/tag/v8.3.0">Open v8.3.0 release</a>
+            <p class="meta">See what changed in the desktop wallet, how to find pools and swap watchtowers, and which snapshot is included. The upgrade at block 250,000 is unchanged.</p>
+            <div class="filename">Dinero v8.3.1</div>
+            <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/tag/v8.3.1">Open v8.3.1 release</a>
           </article>
         </div>
 
         <div class="section-head" style="margin-top: 28px;">
-          <h2>What's in v8.3.0</h2>
-          <p>New rules for private coins from block 250,000, node fixes, a newer fast-sync snapshot, wallet restore, and payments from the public balance.</p>
+          <h2>What's in v8.3.1</h2>
+          <p>More reliable connections, improved wallet recovery, peer listings for pools and watchtowers, and a new snapshot at block 222,237.</p>
         </div>
 
         <div class="two-col" style="margin-top: 14px;">
           <article class="card">
-            <h3>Update before block 250,000</h3>
-            <p class="meta">From block 250,000, expected between January 16 and 20, 2027, private payments use Dinero's own shielded pool, built on the open-source Orchard and Halo 2 technology. Older versions cannot follow the chain past that block.</p>
+            <h3>Compatibility at block 250,000</h3>
+            <p class="meta">Dinero switches to its own shielded pool at block 250,000. If you run a version older than v8.3.0, update before that block so your node can keep following the chain.</p>
             <ul class="list">
-              <li><strong>No setting needed:</strong> every v8.3.0 download contains the change.</li>
+              <li>Both <strong>v8.3.0 and v8.3.1</strong> support the change automatically.</li>
               <li><strong>Your private coins:</strong> they stay yours and stay in your private balance. After block 250,000 they need one update before you can spend them; the wallet offers it with one button, and there is no deadline.</li>
               <li><strong>New addresses:</strong> private addresses start with <code>dinsh1</code>. Ask for a new address after block 250,000; an old <code>dinorch1</code> address cannot receive from then on.</li>
               <li><strong>Recovery words and backups:</strong> the same words keep working, and wallet backups stay valid.</li>
@@ -1114,36 +1116,36 @@
           </article>
 
           <article class="card">
-            <h3>Nodes and miners</h3>
-            <p class="meta">v8.3.0 also improves how nodes handle blocks they cannot verify, so they keep following the best valid chain. All node operators should update.</p>
+            <h3>Peers, mining pools and swaps</h3>
+            <p class="meta">Nodes reconnect more reliably and handle large messages better on slow connections. You can scroll through peers in Overview or zoom the network map in My Node.</p>
             <ul class="list">
-              <li><strong>After block 250,000:</strong> an updated node disconnects peers that still use the old rules and tells them to update. A node or wallet that is updated late catches up by itself.</li>
-              <li><strong>Two blocks at once:</strong> after two miners find a block at the same time, all nodes agree on one chain much sooner.</li>
-              <li><strong>Minimum chain work:</strong> a new node now expects the chain work of block 210,111 before it downloads blocks or loads a snapshot.</li>
-              <li><strong>Faster start from a snapshot:</strong> in our tests, private coins could be used after about 10 to 12 minutes instead of about 35 on a fast Mac.</li>
-              <li><strong>Swap watchtower and phone apps:</strong> update the separate swap watchtower together with the node. Phone apps need their own update before block 250,000.</li>
+              <li>Anyone can choose a peer nickname. Check the operator and service key before approving a pool or watchtower.</li>
+              <li>Signed listings travel between peers. Discovering a service never gives it access to your wallet.</li>
+              <li>The wallet offers DineroTX for swap monitoring. You can choose a separate backup watchtower.</li>
+              <li>New nodes require the accumulated work of block 220,000 before downloading blocks or loading a snapshot.</li>
+              <li>Mobile wallets have their own release schedule. Check your app for updates before block 250,000.</li>
             </ul>
           </article>
 
           <article class="card">
             <h3>Start closer to the chain tip</h3>
-            <p class="meta">Fresh desktop installs use the verified height-216,548 full-v6 snapshot, reducing the blocks to validate before reaching the current tip.</p>
+            <p class="meta">Fresh desktop installations can start at block 222,237 using the signed full-v6 snapshot. The installers also include 13 older snapshots for interrupted validation.</p>
             <ul class="list">
-              <li><strong>Verification stays on:</strong> headers are checked from genesis and the snapshot is bound to the validated header chain.</li>
-              <li><strong>History still matters:</strong> earlier blocks are validated in the background after fast-sync; loading a snapshot does not mean historical validation is complete.</li>
-              <li><strong>Manual installs:</strong> the snapshot, manifest, signature, and checksums are available in the release assets.</li>
+              <li>Your node checks headers from genesis and verifies the snapshot against the selected chain.</li>
+              <li>Earlier blocks continue to be validated in the background.</li>
+              <li>For manual installation, use the snapshot, manifest, signature and checksums below.</li>
             </ul>
           </article>
 
           <article class="card">
-            <h3>Wallets and recovery words</h3>
-            <p class="meta">Existing installations keep their wallets and chain data when upgraded. Keep your recovery phrase and a wallet backup secure, and shut down the old app before opening its wallet with the new version.</p>
+            <h3>Wallets and recovery</h3>
+            <p class="meta">Back up your wallet and close the old app before upgrading. v8.3.1 shows more detail during startup and makes private balances available sooner after a restart.</p>
             <ul class="list">
-              <li><strong>Restoring from recovery words:</strong> this needs the whole chain, because a snapshot does not contain the older blocks. On a node that was started from a snapshot, the wallet now says so and offers to set up a folder with the whole chain.</li>
-              <li><strong>What the words bring back:</strong> your public coins and private account 0, the one the app uses.</li>
-              <li><strong>Payments from the public balance:</strong> "Max" on the Send page works for every wallet, and a wallet with thousands of coins answers within seconds while a payment waits.</li>
-              <li><strong>Tested:</strong> native x64 Windows installation, snapshot import, cold restart and three shipped-wallet recovery cases passed, and the signed Apple silicon daemon imported the block 216,548 snapshot on mainnet. The release notes list what was not tested.</li>
-              <li><strong>Linux installer:</strong> the signed daily snapshot remains preferred, with the release snapshot as a mirror-failure fallback.</li>
+              <li>You can bring an older private address into a new wallet. Restoring from recovery words still requires the full chain.</li>
+              <li>The desktop wallet no longer retries a restore automatically.</li>
+              <li>Windows passed installation, snapshot import, restart and three wallet recovery tests. The signed Apple silicon build also passed import and restart.</li>
+              <li>Apple notarized all three Mac builds. We tested the Intel builds using Rosetta on Apple silicon.</li>
+              <li>The Linux installer prefers the signed daily snapshot and can fall back to the release snapshot.</li>
             </ul>
           </article>
 
@@ -1161,11 +1163,11 @@
 
         <article class="card" style="margin-top: 14px;">
           <h3>Fast-sync snapshot</h3>
-          <p class="meta">The v8.3.0 desktop packages bundle the height-216,548 <strong>full-v6</strong> snapshot and its manifest. The snapshot's state commitment must match its base on the proof-of-work-validated header chain. Checksums, the manifest, and its publisher signature are also published separately. Earlier recovery snapshots are bundled in the installers and kept in the <a href="https://github.com/DineroLabs/dinero-snapshots/releases/tag/store">snapshot store</a>; they are not the preferred starting point for a fresh desktop install.</p>
-          <div class="filename">dinero-assumeutxo-216548-v6-full.dat</div>
+          <p class="meta">The v8.3.1 desktop packages bundle the height-222,237 <strong>full-v6</strong> snapshot and its manifest. The snapshot's state commitment must match its base on the proof-of-work-validated header chain. Checksums, the manifest, and its publisher signature are also published separately. Earlier recovery snapshots are bundled in the installers and kept in the <a href="https://github.com/DineroLabs/dinero-snapshots/releases/tag/store">snapshot store</a>; they are not the preferred starting point for a fresh desktop install.</p>
+          <div class="filename">dinero-assumeutxo-222237-v6-full.dat</div>
           <div class="actions">
-            <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/dinero-assumeutxo-216548-v6-full.dat?download=1">Download snapshot</a>
-            <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/SHA256SUMS-assumeutxo-216548?download=1">Snapshot checksums</a>
+            <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/dinero-assumeutxo-222237-v6-full.dat?download=1">Download snapshot</a>
+            <a class="button secondary" href="https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/SHA256SUMS-assumeutxo-222237?download=1">Snapshot checksums</a>
           </div>
         </article>
 
@@ -1206,15 +1208,14 @@
 
     <section class="status-band" aria-label="Release status">
       <div class="wrap status-grid">
-        <div><strong>Windows</strong><span>v8.3.0 Server installer</span></div>
-        <div><strong>macOS</strong><span>DineroDPI Native 1.4.0 + dinero-qt v8.3.0</span></div>
-        <div><strong>Linux</strong><span>v8.3.0 desktop AppImage / .deb / Qt archive + operator bundle</span></div>
+        <div><strong>Windows</strong><span>v8.3.1 Server installer</span></div>
+        <div><strong>macOS</strong><span>DineroDPI Native 1.4.0 + dinero-qt v8.3.1</span></div>
+        <div><strong>Linux</strong><span>v8.3.1 desktop AppImage / .deb / Qt archive + operator bundle</span></div>
         <div><strong>Network</strong><span>Dynamic P2P active, relay bootstrap live</span></div>
       </div>
     </section>
 
-    <!-- Keep this candidate unpublished until all v8.3.0 release assets are
-         public and verify-release-page.py passes against their GitHub digests. -->
+    <!-- Run scripts/verify-release-page.py against the published GitHub assets before deploying. -->
     <section id="verify" aria-labelledby="verify-title">
       <div class="wrap">
         <div class="section-head">
@@ -1225,128 +1226,128 @@
         <div class="verify-grid">
           <div class="card">
             <h3>Windows wallet installer</h3>
-            <pre><code>certutil -hashfile Dinero-8.3.0-windows-x86_64-Setup.exe SHA256
+            <pre><code>certutil -hashfile Dinero-8.3.1-windows-x86_64-Setup.exe SHA256
 # Expected:
-18f8f7e3bf7a18ebbc67fc076f72d3fa7297f77f1fb6edd3e39facaf44b29947</code></pre>
+9a3b4c0ad06b3e33c2e878d088956be402f113b4239cbc5cb0d156fec518aaa7</code></pre>
           </div>
 
           <div class="card">
             <h3>Windows Server installer</h3>
-            <pre><code>certutil -hashfile Dinero-Server-8.3.0-windows-x86_64-Setup.exe SHA256
+            <pre><code>certutil -hashfile Dinero-Server-8.3.1-windows-x86_64-Setup.exe SHA256
 # Expected:
-56e1d31bc9c1360a96b65fead6e260ab27cebed54b1195a6044be69cd2bde4b3</code></pre>
+82a06f6cdd353f3ca01a5f71a4c20a4ba22f70365aa13fd77df0d4c65a5f51e4</code></pre>
           </div>
 
           <div class="card">
             <h3>Windows portable archive</h3>
-            <pre><code>certutil -hashfile dinero-v8.3.0-windows-x86_64-msvc.zip SHA256
+            <pre><code>certutil -hashfile dinero-v8.3.1-windows-x86_64-msvc.zip SHA256
 # Expected:
-3b59597bf1db901b78c018b4d5bfb51ad288594872a6e774e7a70067a610de01</code></pre>
+977bc22bfa4d209bffc2914ffd1e15f72e211ca80ef7fba51370791fdfb23a7a</code></pre>
           </div>
 
           <div class="card">
             <h3>Linux x86_64 bundle</h3>
-            <pre><code>shasum -a 256 dinero-linux-x86_64-8.3.0.tar.gz
+            <pre><code>shasum -a 256 dinero-linux-x86_64-8.3.1.tar.gz
 # Expected:
-43e9f4882de3db77b6b2ea3816b89b1f15fe30b820d3b5c4e18927e2668610f3</code></pre>
+3b601e28dc1de0ed1ba09fed4b9375c34c524f7c6aa1cf57bf9e52afc2120712</code></pre>
           </div>
 
           <div class="card">
             <h3>Linux server package</h3>
-            <pre><code>shasum -a 256 dinero-core_8.3.0-1_amd64.deb
+            <pre><code>shasum -a 256 dinero-core_8.3.1-1_amd64.deb
 # Expected:
-5522e86405333e9e6b33c883bb31d549aa71fda52d9f9dfbb5ee74bdc5baa626</code></pre>
+ac983557974e818666b5ac0cab7f94ebc582114e7d24ea81faafd6e847a843b7</code></pre>
           </div>
 
           <div class="card">
             <h3>Linux desktop AppImage</h3>
-            <pre><code>shasum -a 256 dinero-v8.3.0-linux-x86_64.AppImage
+            <pre><code>shasum -a 256 dinero-v8.3.1-linux-x86_64.AppImage
 # Expected:
-dad86d335ee0f40ab4f48669d06ee34d9f7f87e4ba9e2aadd85d3c82c704230d</code></pre>
+0ce4c2d8f17d8815a03d711bdbb1d5f1142b86e979b1d2b2dbfc514a59462717</code></pre>
           </div>
 
           <div class="card">
             <h3>Linux desktop package</h3>
-            <pre><code>shasum -a 256 dinero-qt-desktop_8.3.0-1_amd64.deb
+            <pre><code>shasum -a 256 dinero-qt-desktop_8.3.1-1_amd64.deb
 # Expected:
-73505b49c9366400e0629dff4b114d6520038c4ff199703fbca311da5c9c13aa</code></pre>
+2e9682e322e60265ab557a27b6140676a6b6773bf82b9bc1b29a03d590458e49</code></pre>
           </div>
 
           <div class="card">
             <h3>Linux portable Qt archive</h3>
-            <pre><code>shasum -a 256 dinero-v8.3.0-linux-x86_64-qt.tar.gz
+            <pre><code>shasum -a 256 dinero-v8.3.1-linux-x86_64-qt.tar.gz
 # Expected:
-5f314f3ba1fe44298a39ef2b8d026afe581912e328a554fa8818031e7ab5eb50</code></pre>
+6e09ac3e49e9065866d6fee144c714a599e9883f4ef9115f61e10e17cce12d0a</code></pre>
           </div>
 
           <div class="card">
-            <h3>Height-216,548 full-v6 snapshot</h3>
-            <pre><code>shasum -a 256 dinero-assumeutxo-216548-v6-full.dat
+            <h3>Height-222,237 full-v6 snapshot</h3>
+            <pre><code>shasum -a 256 dinero-assumeutxo-222237-v6-full.dat
 # Expected:
-10d1a933496f42611925767a8c61c207fe15cc12bd45bb5aababd06ab660e452</code></pre>
+589cbd9f6efaaee580ea6555357f8decaf61151ac3d81cd819726b5ff367c2f2</code></pre>
           </div>
 
           <div class="card">
             <h3>dinero-qt Apple Silicon DMG</h3>
-            <pre><code>shasum -a 256 Dinero-v8.3.0-macOS-arm64.dmg
+            <pre><code>shasum -a 256 Dinero-v8.3.1-macOS-arm64.dmg
 # Expected:
-2fe818058efaacee9072c227a8e38feee61a3f6ede6ad7ac6049cde084a06a9c</code></pre>
+58c792557554ebc00c6dd07fc177afde7d601b0c34ee36d9ea962d21bf4667f2</code></pre>
           </div>
 
           <div class="card">
             <h3>Apple Silicon app zip</h3>
-            <pre><code>shasum -a 256 Dinero-v8.3.0-macOS-arm64-qt.zip
+            <pre><code>shasum -a 256 Dinero-v8.3.1-macOS-arm64-qt.zip
 # Expected:
-1860712d5ae5ad8e45eacecfe4cdafbc8c77db8f07cc1903e3edc2d2ee3b9515</code></pre>
+45b6816eb88a1eeb16f2f4a9f8e6f046c6d780977e33d0b4d607fb9e3660ad6f</code></pre>
           </div>
 
           <div class="card">
             <h3>dinero-qt Intel DMG</h3>
-            <pre><code>shasum -a 256 Dinero-v8.3.0-macOS-x86_64.dmg
+            <pre><code>shasum -a 256 Dinero-v8.3.1-macOS-x86_64.dmg
 # Expected:
-643f06489a5ef27ad34413e46cd14bd261e3936b3584711b859deada5763c202</code></pre>
+be416ce561d04bc37e360129d211ffb0c665c06b7e60c4756112934529f2d272</code></pre>
           </div>
 
           <div class="card">
             <h3>Intel app zip</h3>
-            <pre><code>shasum -a 256 Dinero-v8.3.0-macOS-x86_64-qt.zip
+            <pre><code>shasum -a 256 Dinero-v8.3.1-macOS-x86_64-qt.zip
 # Expected:
-9523ec0de14b9e7f7a30aeee34b1837b206eecd743e9915a6b69b6378ddea8f5</code></pre>
+3d0ea14d8f19ce8d53a41f3ae3e389c5c71bd6237428cd49a8217e08f5dc745c</code></pre>
           </div>
 
           <div class="card">
             <h3>dinero-qt Intel Ventura DMG · Qt 6.5.3</h3>
-            <pre><code>shasum -a 256 Dinero-v8.3.0-ventura-qt6.5-macOS-x86_64.dmg
+            <pre><code>shasum -a 256 Dinero-v8.3.1-ventura-qt6.5-macOS-x86_64.dmg
 # Expected:
-2a6eee17acdeb8e486459d4de596c88b497666127b7c799cb9054aa245451e56</code></pre>
+09af243b6b94799756a4e5411c4f12298322567808f4642913ed328e32ef2577</code></pre>
           </div>
 
           <div class="card">
             <h3>Intel Ventura app zip · Qt 6.5.3</h3>
-            <pre><code>shasum -a 256 Dinero-v8.3.0-ventura-qt6.5-macOS-x86_64-qt.zip
+            <pre><code>shasum -a 256 Dinero-v8.3.1-ventura-qt6.5-macOS-x86_64-qt.zip
 # Expected:
-879afb8bbcacb5ffb3923fb3025b4a13262e82e6b95cf8cb351e639d3f452903</code></pre>
+683c3fc858bf62a9feae936e706500eb968e09969d7a13cf14dab91bf1664abd</code></pre>
           </div>
 
           <div class="card">
             <h3>macOS operator archive — Apple Silicon</h3>
-            <pre><code>shasum -a 256 dinero-operator-v8.3.0-macOS-arm64.tar.gz
+            <pre><code>shasum -a 256 dinero-operator-v8.3.1-macOS-arm64.tar.gz
 # Expected:
-748d5af79984b06e3f20c2afda41705b917c9953db77a726babe8c1634222154</code></pre>
+e79de39c18c734fc67665eb8cbac441f9680fd3ba865a1707cc6879034c08be5</code></pre>
           </div>
 
           <div class="card">
             <h3>macOS operator archive — Intel</h3>
-            <pre><code>shasum -a 256 dinero-operator-v8.3.0-macOS-x86_64.tar.gz
+            <pre><code>shasum -a 256 dinero-operator-v8.3.1-macOS-x86_64.tar.gz
 # Expected:
-2204054e0cb83498e8e25b87691d37a53fa92927c21989a2b3e2ae1c5db29644</code></pre>
+5201bd09f68a6b382ee32835a66cff22ce69ff5c90a8b022d0a4f905e101b340</code></pre>
           </div>
 
           <div class="card">
             <h3>macOS operator archive — Intel Ventura</h3>
-            <pre><code>shasum -a 256 dinero-operator-v8.3.0-ventura-macOS-x86_64.tar.gz
+            <pre><code>shasum -a 256 dinero-operator-v8.3.1-ventura-macOS-x86_64.tar.gz
 # Expected:
-f48031d4e386e6198e46a98f5ddb54d343c8aa087774243cc8862d6573c03d29</code></pre>
+89bec2cd5f6a454a8ad6653ef1ca9e119befc7b5409b3d04ec2373c57a7026e9</code></pre>
           </div>
 
           <div class="card">
@@ -1365,31 +1366,31 @@ source=Notarized Developer ID</code></pre>
         <div class="verify-grid" style="margin-top: 14px;">
           <div class="card">
             <h3>macOS checksum file</h3>
-            <pre><code>wget https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/SHA256SUMS-macos-8.3.0
-shasum -a 256 -c SHA256SUMS-macos-8.3.0</code></pre>
+            <pre><code>wget https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/SHA256SUMS-macos-8.3.1
+shasum -a 256 -c SHA256SUMS-macos-8.3.1</code></pre>
           </div>
 
           <div class="card">
             <h3>Linux checksum file</h3>
-            <pre><code>wget https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/SHA256SUMS-linux-x86_64-8.3.0
-shasum -a 256 -c SHA256SUMS-linux-x86_64-8.3.0</code></pre>
+            <pre><code>wget https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/SHA256SUMS-linux-x86_64-8.3.1
+shasum -a 256 -c SHA256SUMS-linux-x86_64-8.3.1</code></pre>
           </div>
 
           <div class="card">
             <h3>Linux desktop checksum file</h3>
-            <pre><code>wget https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/SHA256SUMS-linux-x86_64-desktop-8.3.0
-shasum -a 256 -c SHA256SUMS-linux-x86_64-desktop-8.3.0</code></pre>
+            <pre><code>wget https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/SHA256SUMS-linux-x86_64-desktop-8.3.1
+shasum -a 256 -c SHA256SUMS-linux-x86_64-desktop-8.3.1</code></pre>
           </div>
 
           <div class="card">
             <h3>macOS Intel desktop checksum file</h3>
-            <pre><code>wget https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.0/SHA256SUMS-macos-x86_64-desktop-8.3.0
-shasum -a 256 -c SHA256SUMS-macos-x86_64-desktop-8.3.0</code></pre>
+            <pre><code>wget https://github.com/DineroLabs/dinero-v8/releases/download/v8.3.1/SHA256SUMS-macos-x86_64-desktop-8.3.1
+shasum -a 256 -c SHA256SUMS-macos-x86_64-desktop-8.3.1</code></pre>
           </div>
 
           <div class="card">
             <h3>macOS notarization</h3>
-            <pre><code>spctl --assess --type open --context context:primary-signature -vv Dinero-v8.3.0-macOS-arm64.dmg
+            <pre><code>spctl --assess --type open --context context:primary-signature -vv Dinero-v8.3.1-macOS-arm64.dmg
 # Expected:
 accepted
 source=Notarized Developer ID</code></pre>
@@ -1456,8 +1457,8 @@ dinero-cli -datadir=/var/lib/dinero getnetworkinfo</code></pre>
           </article>
           <article class="card">
             <h3>macOS operator quick start</h3>
-            <pre><code>tar -xzf dinero-operator-v8.3.0-macOS-arm64.tar.gz
-cd dinero-operator-v8.3.0-macOS-arm64
+            <pre><code>tar -xzf dinero-operator-v8.3.1-macOS-arm64.tar.gz
+cd dinero-operator-v8.3.1-macOS-arm64
 ./bin/dinerod
 ./bin/dinero-cli getnetworkinfo</code></pre>
           </article>
@@ -1467,9 +1468,9 @@ cd dinero-operator-v8.3.0-macOS-arm64
           <article class="card">
             <h3>Good to know</h3>
             <ul class="list">
-              <li>The v8.3.0 Windows installers are Authenticode-signed (Microsoft-verified publisher: Mirsad Hajdarevic). SmartScreen may still show a new-publisher prompt until the certificate builds download reputation; verify the SHA256 above and, if prompted, click "More info" → "Run anyway".</li>
-              <li>Check your installed runtime with <code>dinerod --version</code> and consult the v8.3.0 release notes before upgrading a long-lived node. Keep a verified wallet backup before changing your installation.</li>
-              <li>Linux v8.3.0 ships verified graphical AppImage, Debian/Ubuntu, and portable Qt packages alongside the headless operator bundle. The node installer extracts <code>dinerod</code> and <code>dinero-cli</code> from the operator archive, prefers the signed daily snapshot, and falls back to the newest snapshot bundled with the release.</li>
+              <li>The v8.3.1 Windows installers are Authenticode-signed (Microsoft-verified publisher: Mirsad Hajdarevic). SmartScreen may still show a new-publisher prompt until the certificate builds download reputation; verify the SHA256 above and, if prompted, click "More info" → "Run anyway".</li>
+              <li>Check your installed runtime with <code>dinerod --version</code> and consult the v8.3.1 release notes before upgrading a long-lived node. Keep a verified wallet backup before changing your installation.</li>
+              <li>Linux v8.3.1 ships verified graphical AppImage, Debian/Ubuntu, and portable Qt packages alongside the headless operator bundle. The node installer extracts <code>dinerod</code> and <code>dinero-cli</code> from the operator archive, prefers the signed daily snapshot, and falls back to the newest snapshot bundled with the release.</li>
               <li>Dynamic P2P is active in conservative slow-churn mode. It is designed to improve peer diversity gradually, not churn aggressively.</li>
               <li>Relay/NAT traversal is useful infrastructure, but the long-term goal is broader community-run peers and relays, not dependence on Dinero Labs bootstrap nodes.</li>
             </ul>
